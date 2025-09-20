@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Learning Platform - Rural Education</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Smart Learning">
+    <meta name="msapplication-TileColor" content="#4CAF50">
+    <meta name="msapplication-tap-highlight" content="no">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="/pwa/manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/icon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192x192.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p data-i18n="loading">Loading...</p>
+    </div>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button id="lang-en" class="lang-btn active" data-lang="en">English</button>
+        <button id="lang-hi" class="lang-btn" data-lang="hi">हिंदी</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" style="display: none;">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo">🎓</span>
+                <span class="brand-name" data-i18n="app_name">Smart Learning</span>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-item" id="home-btn" data-i18n="home">Home</button>
+                <button class="nav-item" id="subjects-btn" data-i18n="subjects">Subjects</button>
+                <button class="nav-item" id="progress-btn" data-i18n="progress">Progress</button>
+                <button class="nav-item" id="profile-btn" data-i18n="profile">Profile</button>
+                <button class="nav-item" id="chatbot-btn" data-i18n="ask_ai">Ask AI</button>
+                <button class="nav-item" id="logout-btn" data-i18n="logout">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="main-content" id="main-content">
+        
+        <!-- Login/Signup Screen -->
+        <div id="auth-screen" class="screen active">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <div class="logo-large">🎓</div>
+                    <h1 data-i18n="app_name">Smart Learning Platform</h1>
+                    <p data-i18n="welcome_subtitle">Empowering Rural Education Through Gamification</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <button class="tab-btn active" id="login-tab" data-i18n="login">Login</button>
+                    <button class="tab-btn" id="signup-tab" data-i18n="signup">Sign Up</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label data-i18n="username_email">Username/Email</label>
+                        <input type="text" id="login-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-i18n="login">Login</button>
+                </form>
+                
+                <!-- Signup Form -->
+                <form id="signup-form" class="auth-form">
+                    <div class="form-group">
+                        <label data-i18n="full_name">Full Name</label>
+                        <input type="text" id="signup-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="username">Username</label>
+                        <input type="text" id="signup-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="email">Email</label>
+                        <input type="email" id="signup-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="role">Role</label>
+                        <select id="signup-role" required>
+                            <option value="" data-i18n="select_role">Select Role</option>
+                            <option value="student" data-i18n="student">Student</option>
+                            <option value="teacher" data-i18n="teacher">Teacher</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="grade-group" style="display: none;">
+                        <label data-i18n="grade">Grade</label>
+                        <select id="signup-grade">
+                            <option value="" data-i18n="select_grade">Select Grade</option>
+                            <option value="6" data-i18n="grade_6">Grade 6</option>
+                            <option value="7" data-i18n="grade_7">Grade 7</option>
+                            <option value="8" data-i18n="grade_8">Grade 8</option>
+                            <option value="9" data-i18n="grade_9">Grade 9</option>
+                            <option value="10" data-i18n="grade_10">Grade 10</option>
+                            <option value="11" data-i18n="grade_11">Grade 11</option>
+                            <option value="12" data-i18n="grade_12">Grade 12</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="school">School</label>
+                        <input type="text" id="signup-school" placeholder="Enter school name">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="password">Password</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="confirm_password">Confirm Password</label>
+                        <input type="password" id="signup-confirm-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-i18n="signup">Sign Up</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboard-screen" class="screen">
+            <div class="dashboard-container">
+                <div class="welcome-section">
+                    <h2 data-i18n="welcome_back">Welcome Back!</h2>
+                    <p id="user-welcome-text"></p>
+                </div>
+                
+                <!-- Student Dashboard -->
+                <div id="student-dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🏆</div>
+                            <div class="stat-info">
+                                <h3 id="total-points">0</h3>
+                                <p data-i18n="total_points">Total Points</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📚</div>
+                            <div class="stat-info">
+                                <h3 id="lessons-completed">0</h3>
+                                <p data-i18n="lessons_completed">Lessons Completed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🔥</div>
+                            <div class="stat-info">
+                                <h3 id="streak-days">0</h3>
+                                <p data-i18n="streak_days">Day Streak</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-info">
+                                <h3 id="accuracy-rate">0%</h3>
+                                <p data-i18n="accuracy_rate">Accuracy Rate</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="subjects-section">
+                        <h3 data-i18n="available_subjects">Available Subjects</h3>
+                        <div class="subjects-grid" id="subjects-grid">
+                            <!-- Subjects will be loaded dynamically -->
+                        </div>
+                    </div>
+                    
+                    <div class="daily-challenge">
+                        <h3 data-i18n="daily_challenge">Daily Challenge</h3>
+                        <div class="challenge-card">
+                            <div class="challenge-icon">⚡</div>
+                            <div class="challenge-info">
+                                <h4 data-i18n="math_quiz_challenge">Complete 5 Math Problems</h4>
+                                <p data-i18n="earn_bonus_points">Earn 50 bonus points!</p>
+                                <button class="btn btn-challenge" data-i18n="start_challenge">Start Challenge</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Teacher Dashboard -->
+                <div id="teacher-dashboard" style="display: none;">
+                    <div class="teacher-header">
+                        <h2 data-i18n="teacher_dashboard">Teacher Dashboard</h2>
+                    </div>
+                    
+                    <div class="analytics-overview">
+                        <div class="analytics-card">
+                            <h3 data-i18n="total_students">Total Students</h3>
+                            <div class="analytics-number" id="total-students">0</div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3 data-i18n="active_students">Active Students</h3>
+                            <div class="analytics-number" id="active-students">0</div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3 data-i18n="avg_performance">Average Performance</h3>
+                            <div class="analytics-number" id="avg-performance">0%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-charts">
+                        <div class="chart-container">
+                            <h3 data-i18n="student_performance">Student Performance</h3>
+                            <canvas id="performance-chart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3 data-i18n="subject_distribution">Subject Distribution</h3>
+                            <canvas id="subject-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="students-table">
+                        <h3 data-i18n="student_details">Student Details</h3>
+                        <div class="table-container">
+                            <table id="students-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="student_name">Student Name</th>
+                                        <th data-i18n="grade">Grade</th>
+                                        <th data-i18n="lessons_completed">Lessons</th>
+                                        <th data-i18n="avg_score">Avg Score</th>
+                                        <th data-i18n="total_points">Points</th>
+                                        <th data-i18n="last_activity">Last Activity</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="students-table-body">
+                                    <!-- Table rows will be loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subjects Screen -->
+        <div id="subjects-screen" class="screen">
+            <div class="subjects-container">
+                <h2 data-i18n="choose_subject">Choose a Subject</h2>
+                <div class="subjects-grid" id="subjects-screen-grid">
+                    <!-- Subjects will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Lessons Screen -->
+        <div id="lessons-screen" class="screen">
+            <div class="lessons-container">
+                <div class="lessons-header">
+                    <button class="btn btn-back" id="back-to-subjects" data-i18n="back">← Back</button>
+                    <h2 id="subject-title">Subject Lessons</h2>
+                </div>
+                <div class="lessons-grid" id="lessons-grid">
+                    <!-- Lessons will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Lesson Screen -->
+        <div id="lesson-screen" class="screen">
+            <!-- Lesson content will be loaded dynamically -->
+        </div>
+
+        <!-- AI Chatbot Modal -->
+        <div id="chatbot-modal" class="chatbot-modal">
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <div class="chatbot-title">
+                        <span class="chatbot-icon">🤖</span>
+                        <h3 data-i18n="ai_assistant">AI Assistant</h3>
+                    </div>
+                    <button class="chatbot-close" onclick="app.closeChatbot()">&times;</button>
+                </div>
+                
+                <div class="chatbot-messages" id="chatbot-messages">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <p>Hello! I'm your AI learning assistant. I can help you with:</p>
+                            <ul>
+                                <li>📚 Math problems and concepts</li>
+                                <li>🔬 Science questions</li>
+                                <li>💡 Study tips and explanations</li>
+                                <li>❓ Any doubts you have</li>
+                            </ul>
+                            <p>What would you like to know?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chatbot-input-container">
+                    <div class="quick-questions">
+                        <button class="quick-btn" onclick="app.askQuickQuestion('What is algebra?')">What is algebra?</button>
+                        <button class="quick-btn" onclick="app.askQuickQuestion('Explain photosynthesis')">Explain photosynthesis</button>
+                        <button class="quick-btn" onclick="app.askQuickQuestion('Help with fractions')">Help with fractions</button>
+                    </div>
+                    
+                    <div class="chatbot-input">
+                        <input type="text" id="chatbot-input" placeholder="Ask me anything about your studies..." 
+                               onkeypress="if(event.key==='Enter') app.sendChatMessage()">
+                        <button class="send-btn" onclick="app.sendChatMessage()">
+                            <span>Send</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <button class="btn btn-back" id="back-to-lessons" data-i18n="back">← Back</button>
+                    <div class="quiz-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="quiz-progress-fill"></div>
+                        </div>
+                        <span id="quiz-progress-text">1/5</span>
+                    </div>
+                </div>
+                
+                <div class="quiz-content">
+                    <div class="question-card">
+                        <h3 id="question-text">Question will appear here</h3>
+                        <div class="options-container" id="options-container">
+                            <!-- Options will be loaded dynamically -->
+                        </div>
+                        <button class="btn btn-primary" id="next-question" data-i18n="next_question" style="display: none;">Next Question</button>
+                        <button class="btn btn-primary" id="finish-quiz" data-i18n="finish_quiz" style="display: none;">Finish Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Screen -->
+        <div id="progress-screen" class="screen">
+            <div class="progress-container">
+                <h2 data-i18n="your_progress">Your Progress</h2>
+                <div class="progress-stats">
+                    <canvas id="progress-chart"></canvas>
+                </div>
+                <div class="progress-history" id="progress-history">
+                    <!-- Progress history will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Screen -->
+        <div id="profile-screen" class="screen">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">👤</div>
+                    <h2 id="profile-name">User Name</h2>
+                    <p id="profile-role">Student</p>
+                </div>
+                
+                <div class="profile-info">
+                    <div class="info-item">
+                        <label data-i18n="username">Username:</label>
+                        <span id="profile-username">username</span>
+                    </div>
+                    <div class="info-item">
+                        <label data-i18n="email">Email:</label>
+                        <span id="profile-email">email@example.com</span>
+                    </div>
+                    <div class="info-item" id="profile-grade-item" style="display: none;">
+                        <label data-i18n="grade">Grade:</label>
+                        <span id="profile-grade">Grade 6</span>
+                    </div>
+                    <div class="info-item">
+                        <label data-i18n="school">School:</label>
+                        <span id="profile-school">School Name</span>
+                    </div>
+                </div>
+                
+                <div class="profile-achievements">
+                    <h3 data-i18n="achievements">Achievements</h3>
+                    <div class="achievements-grid" id="achievements-grid">
+                        <!-- Achievements will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Screen (Teacher Only) -->
+        <div id="analytics-screen" class="screen">
+            <div class="analytics-container">
+                <div class="analytics-header">
+                    <button class="btn btn-back" id="back-to-dashboard" data-i18n="back">← Back</button>
+                    <h2 data-i18n="student_analytics">Student Analytics</h2>
+                </div>
+                
+                <div class="analytics-charts">
+                    <div class="chart-container">
+                        <h3 data-i18n="performance_overview">Performance Overview</h3>
+                        <canvas id="performance-chart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3 data-i18n="subject_distribution">Subject Distribution</h3>
+                        <canvas id="subject-chart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="students-table">
+                    <h3 data-i18n="student_details">Student Details</h3>
+                    <div class="table-container">
+                        <table id="students-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="student_name">Student Name</th>
+                                    <th data-i18n="grade">Grade</th>
+                                    <th data-i18n="lessons_completed">Lessons</th>
+                                    <th data-i18n="avg_score">Avg Score</th>
+                                    <th data-i18n="total_points">Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-table-body">
+                                <!-- Table rows will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/error-handler.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Debug Script (temporary) -->
+    <script src="debug-lesson.js"></script>
+    
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/pwa/sw.js')
+                    .then(registration => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(registrationError => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

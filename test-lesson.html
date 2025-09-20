@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Lesson Functionality</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .lesson-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #45a049;
+        }
+        .lesson-screen {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .lesson-screen.active {
+            display: block;
+        }
+        .exercise-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .option-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .option-btn:hover {
+            background: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Test Lesson Functionality</h1>
+        
+        <div id="lessons-container">
+            <h2>Available Lessons</h2>
+            <div class="lesson-card">
+                <h3>Basic Arithmetic</h3>
+                <p>Learn addition, subtraction, multiplication, and division</p>
+                <button class="btn start-lesson" data-lesson-id="1">Start Lesson</button>
+            </div>
+            <div class="lesson-card">
+                <h3>Algebra Basics</h3>
+                <p>Introduction to variables and equations</p>
+                <button class="btn start-lesson" data-lesson-id="2">Start Lesson</button>
+            </div>
+        </div>
+        
+        <div id="lesson-screen" class="lesson-screen">
+            <div class="lesson-container">
+                <div class="lesson-header">
+                    <button class="btn" onclick="backToLessons()">← Back to Lessons</button>
+                    <h2 id="lesson-title">Lesson Title</h2>
+                </div>
+                
+                <div class="lesson-content">
+                    <div class="lesson-main">
+                        <div class="lesson-text">
+                            <h3 id="lesson-subtitle">Lesson Subtitle</h3>
+                            <p id="lesson-description">Lesson description will appear here</p>
+                        </div>
+                        
+                        <div class="lesson-interactive">
+                            <div class="math-exercises">
+                                <h4>Practice Problems</h4>
+                                <div class="exercise">
+                                    <p>What is 15 + 27?</p>
+                                    <div class="exercise-options">
+                                        <button class="option-btn" onclick="checkAnswer(1, 42)">42</button>
+                                        <button class="option-btn" onclick="checkAnswer(1, 35)">35</button>
+                                        <button class="option-btn" onclick="checkAnswer(1, 38)">38</button>
+                                        <button class="option-btn" onclick="checkAnswer(1, 45)">45</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="debug-info">
+            <h3>Debug Information</h3>
+            <div id="debug-log"></div>
+        </div>
+    </div>
+
+    <script>
+        // Mock lesson data
+        const lessons = [
+            {
+                id: 1,
+                title: "Basic Arithmetic",
+                content: "Learn addition, subtraction, multiplication, and division with interactive exercises",
+                lesson_type: "lesson",
+                difficulty_level: 1,
+                points: 20
+            },
+            {
+                id: 2,
+                title: "Algebra Basics", 
+                content: "Introduction to variables, equations, and solving for unknowns",
+                lesson_type: "lesson",
+                difficulty_level: 2,
+                points: 30
+            }
+        ];
+
+        function log(message) {
+            const debugLog = document.getElementById('debug-log');
+            debugLog.innerHTML += '<p>' + new Date().toLocaleTimeString() + ': ' + message + '</p>';
+            console.log(message);
+        }
+
+        function startLesson(lessonId) {
+            log('Starting lesson with ID: ' + lessonId);
+            
+            const lesson = lessons.find(l => l.id === lessonId);
+            if (!lesson) {
+                log('ERROR: Lesson not found');
+                return;
+            }
+            
+            log('Found lesson: ' + lesson.title);
+            
+            // Update lesson screen
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-subtitle').textContent = lesson.title;
+            document.getElementById('lesson-description').textContent = lesson.content;
+            
+            // Show lesson screen
+            document.getElementById('lesson-screen').classList.add('active');
+            document.getElementById('lessons-container').style.display = 'none';
+            
+            log('Lesson screen should now be visible');
+        }
+
+        function backToLessons() {
+            log('Going back to lessons');
+            document.getElementById('lesson-screen').classList.remove('active');
+            document.getElementById('lessons-container').style.display = 'block';
+        }
+
+        function checkAnswer(exerciseId, answer) {
+            log('Checking answer: ' + exerciseId + ' = ' + answer);
+            
+            const correctAnswers = {
+                1: 42, // Math: 15 + 27
+                2: 56  // Math: 8 × 7
+            };
+            
+            const isCorrect = correctAnswers[exerciseId] === answer;
+            
+            if (isCorrect) {
+                log('✅ Correct answer!');
+                alert('Correct! Well done! 🎉');
+            } else {
+                log('❌ Wrong answer');
+                alert('Not quite right. Try again! 💪');
+            }
+        }
+
+        // Add click listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            log('Page loaded, adding click listeners');
+            
+            document.querySelectorAll('.start-lesson').forEach(btn => {
+                log('Adding click listener to button: ' + btn.dataset.lessonId);
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const lessonId = parseInt(btn.dataset.lessonId);
+                    log('Button clicked, lesson ID: ' + lessonId);
+                    startLesson(lessonId);
+                });
+            });
+            
+            log('Click listeners added to ' + document.querySelectorAll('.start-lesson').length + ' buttons');
+        });
+    </script>
+</body>
+</html>

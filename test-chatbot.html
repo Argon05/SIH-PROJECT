@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Test</title>
+    <link rel="stylesheet" href="frontend/css/styles.css">
+    <link rel="stylesheet" href="frontend/css/components.css">
+    <link rel="stylesheet" href="frontend/css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Chatbot Test Page</h1>
+        
+        <div class="test-section">
+            <h2>Test Chatbot Functionality</h2>
+            <p>This page tests the chatbot independently.</p>
+            
+            <button class="btn btn-primary" onclick="testOpenChatbot()">Open Chatbot</button>
+            <button class="btn btn-secondary" onclick="testChatbotManager()">Test Chatbot Manager</button>
+            <button class="btn btn-secondary" onclick="checkElements()">Check Elements</button>
+        </div>
+        
+        <div id="debug-info" style="margin-top: 20px; padding: 10px; background: #f0f0f0; border-radius: 4px;">
+            <h3>Debug Information</h3>
+            <div id="debug-log"></div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Modal -->
+    <div id="chatbot-modal" class="chatbot-modal">
+        <div class="chatbot-container">
+            <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <span class="chatbot-icon">🤖</span>
+                    <h3>AI Assistant</h3>
+                </div>
+                <button class="chatbot-close" onclick="testCloseChatbot()">&times;</button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>Hello! I'm your AI learning assistant. I can help you with:</p>
+                        <ul>
+                            <li>📚 Math problems and concepts</li>
+                            <li>🔬 Science questions</li>
+                            <li>💡 Study tips and explanations</li>
+                            <li>❓ Any doubts you have</li>
+                        </ul>
+                        <p>What would you like to know?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chatbot-input-container">
+                <div class="quick-questions">
+                    <button class="quick-btn" onclick="testAskQuestion('What is algebra?')">What is algebra?</button>
+                    <button class="quick-btn" onclick="testAskQuestion('Explain photosynthesis')">Explain photosynthesis</button>
+                    <button class="quick-btn" onclick="testAskQuestion('Help with fractions')">Help with fractions</button>
+                </div>
+                
+                <div class="chatbot-input">
+                    <input type="text" id="chatbot-input" placeholder="Ask me anything about your studies..." 
+                           onkeypress="if(event.key==='Enter') testSendMessage()">
+                    <button class="send-btn" onclick="testSendMessage()">
+                        <span>Send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="frontend/js/chatbot.js"></script>
+    
+    <script>
+        function log(message) {
+            const debugLog = document.getElementById('debug-log');
+            debugLog.innerHTML += '<p>' + new Date().toLocaleTimeString() + ': ' + message + '</p>';
+            console.log(message);
+        }
+
+        function testOpenChatbot() {
+            log('Testing chatbot open...');
+            const modal = document.getElementById('chatbot-modal');
+            if (modal) {
+                modal.classList.add('active');
+                log('Chatbot modal opened');
+            } else {
+                log('ERROR: Chatbot modal not found');
+            }
+        }
+
+        function testCloseChatbot() {
+            log('Testing chatbot close...');
+            const modal = document.getElementById('chatbot-modal');
+            if (modal) {
+                modal.classList.remove('active');
+                log('Chatbot modal closed');
+            }
+        }
+
+        function testChatbotManager() {
+            log('Testing chatbot manager...');
+            if (window.chatbotManager) {
+                log('✅ Chatbot manager exists');
+                log('Chatbot manager methods: ' + Object.getOwnPropertyNames(Object.getPrototypeOf(window.chatbotManager)));
+            } else {
+                log('❌ Chatbot manager not found');
+            }
+        }
+
+        function testAskQuestion(question) {
+            log('Testing question: ' + question);
+            const input = document.getElementById('chatbot-input');
+            if (input) {
+                input.value = question;
+                testSendMessage();
+            }
+        }
+
+        function testSendMessage() {
+            log('Testing send message...');
+            const input = document.getElementById('chatbot-input');
+            if (input) {
+                const message = input.value.trim();
+                if (message) {
+                    log('Sending message: ' + message);
+                    addTestMessage(message, 'user');
+                    input.value = '';
+                    
+                    // Simulate bot response
+                    setTimeout(() => {
+                        addTestMessage('This is a test response to: ' + message, 'bot');
+                    }, 1000);
+                }
+            }
+        }
+
+        function addTestMessage(content, sender) {
+            const messagesContainer = document.getElementById('chatbot-messages');
+            if (!messagesContainer) return;
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = content;
+
+            messageDiv.appendChild(contentDiv);
+            messagesContainer.appendChild(messageDiv);
+
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function checkElements() {
+            log('Checking required elements...');
+            const elements = [
+                'chatbot-modal',
+                'chatbot-container',
+                'chatbot-header',
+                'chatbot-messages',
+                'chatbot-input',
+                'chatbot-input-container'
+            ];
+            
+            elements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    log('✅ ' + id + ' found');
+                } else {
+                    log('❌ ' + id + ' missing');
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            log('Test page loaded');
+            checkElements();
+        });
+    </script>
+</body>
+</html>
+
+

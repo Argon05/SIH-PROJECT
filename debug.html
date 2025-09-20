@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Smart Learning Platform</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .debug-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .warning { background: #fff3cd; color: #856404; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <h1>🔧 Smart Learning Platform - Debug Tool</h1>
+        
+        <div id="status-container">
+            <div class="status info">Running diagnostics...</div>
+        </div>
+        
+        <div>
+            <button onclick="runDiagnostics()">🔄 Run Diagnostics</button>
+            <button onclick="testServer()">🌐 Test Server</button>
+            <button onclick="clearStorage()">🗑️ Clear Storage</button>
+            <button onclick="openMainApp()">🚀 Open Main App</button>
+        </div>
+        
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function addStatus(message, type = 'info') {
+            const container = document.getElementById('status-container');
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.textContent = message;
+            container.appendChild(div);
+        }
+
+        function addResult(title, content) {
+            const container = document.getElementById('results');
+            const div = document.createElement('div');
+            div.innerHTML = `
+                <h3>${title}</h3>
+                <pre>${content}</pre>
+            `;
+            container.appendChild(div);
+        }
+
+        async function runDiagnostics() {
+            document.getElementById('status-container').innerHTML = '';
+            document.getElementById('results').innerHTML = '';
+            
+            addStatus('Running diagnostics...', 'info');
+            
+            // Check browser compatibility
+            const browserInfo = {
+                userAgent: navigator.userAgent,
+                localStorage: typeof(Storage) !== "undefined",
+                fetch: typeof(fetch) !== "undefined",
+                serviceWorker: 'serviceWorker' in navigator,
+                online: navigator.onLine
+            };
+            
+            addResult('Browser Compatibility', JSON.stringify(browserInfo, null, 2));
+            
+            // Check localStorage
+            try {
+                localStorage.setItem('test', 'test');
+                localStorage.removeItem('test');
+                addStatus('✅ localStorage working', 'success');
+            } catch (e) {
+                addStatus('❌ localStorage not working', 'error');
+            }
+            
+            // Test fetch
+            try {
+                const response = await fetch('/');
+                addStatus(`✅ Server responding (${response.status})`, 'success');
+            } catch (e) {
+                addStatus('❌ Server not responding', 'error');
+                addResult('Server Error', e.message);
+            }
+            
+            // Check required files
+            const requiredFiles = [
+                '/js/error-handler.js',
+                '/js/i18n.js',
+                '/js/api.js',
+                '/js/auth.js',
+                '/js/gamification.js',
+                '/js/quiz.js',
+                '/js/analytics.js',
+                '/js/app.js',
+                '/i18n/en.json',
+                '/i18n/hi.json'
+            ];
+            
+            for (const file of requiredFiles) {
+                try {
+                    const response = await fetch(file);
+                    if (response.ok) {
+                        addStatus(`✅ ${file} found`, 'success');
+                    } else {
+                        addStatus(`❌ ${file} not found (${response.status})`, 'error');
+                    }
+                } catch (e) {
+                    addStatus(`❌ ${file} error: ${e.message}`, 'error');
+                }
+            }
+            
+            addStatus('Diagnostics complete!', 'info');
+        }
+
+        async function testServer() {
+            addStatus('Testing server connection...', 'info');
+            
+            try {
+                const response = await fetch('/api/subjects');
+                if (response.ok) {
+                    const data = await response.json();
+                    addStatus('✅ Server API working', 'success');
+                    addResult('API Response', JSON.stringify(data, null, 2));
+                } else {
+                    addStatus(`❌ Server API error (${response.status})`, 'error');
+                }
+            } catch (e) {
+                addStatus(`❌ Server connection failed: ${e.message}`, 'error');
+            }
+        }
+
+        function clearStorage() {
+            try {
+                localStorage.clear();
+                sessionStorage.clear();
+                addStatus('✅ Storage cleared', 'success');
+            } catch (e) {
+                addStatus(`❌ Failed to clear storage: ${e.message}`, 'error');
+            }
+        }
+
+        function openMainApp() {
+            window.location.href = '/';
+        }
+
+        // Run diagnostics on page load
+        window.addEventListener('load', () => {
+            setTimeout(runDiagnostics, 500);
+        });
+    </script>
+</body>
+</html>
